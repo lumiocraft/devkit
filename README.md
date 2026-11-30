@@ -1,10 +1,10 @@
 <h1 align="center">Lumio Dev</h1>
 
 <p align="center">
-[![CI](https://github.com/lumiocraft/lumio-dev/actions/workflows/ci.yml/badge.svg)](https://github.com/lumiocraft/lumio-dev/actions/workflows/ci.yml)
-  [![Release](https://img.shields.io/github/v/release/lumiocraft/lumio-dev)](https://github.com/lumiocraft/lumio-dev/releases/latest)
-  [![License: MIT](https://img.shields.io/github/license/lumiocraft/lumio-dev)](LICENSE)
-  ![Platform](https://img.shields.io/badge/platform-Windows%20%7C%20macOS%20%7C%20Linux-0078d6)
+  <a href="https://github.com/lumiocraft/lumio-dev/actions/workflows/ci.yml"><img src="https://github.com/lumiocraft/lumio-dev/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
+  <a href="https://github.com/lumiocraft/lumio-dev/releases/latest"><img src="https://img.shields.io/github/v/release/lumiocraft/lumio-dev" alt="Release"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/github/license/lumiocraft/lumio-dev" alt="License: MIT"></a>
+  <img src="https://img.shields.io/badge/platform-Windows%20%7C%20macOS%20%7C%20Linux-0078d6" alt="Platform">
 </p>
 
 <p align="center">
