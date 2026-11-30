@@ -23,6 +23,12 @@
 
 ---
 
+## Real output
+
+Recorded by this repo's CI on a Linux runner, not typed by hand ([raw text](assets/real-output.txt)). The JWT is a made-up demo token, and its command line is shortened in the picture.
+
+![Real lumio-dev output](assets/real-output.png)
+
 ## Why
 
 Every developer meets the same few small problems. `EADDRINUSE: address already in use :::3000` and no idea which process has it. A JWT that needs decoding, so it gets pasted into a random website. An epoch time in a log. Two `.env` files that should match and do not, where printing both means leaking secrets into a terminal or a chat. Lumio Dev does each of these in one command, locally.

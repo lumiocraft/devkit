@@ -1,0 +1,39 @@
+$ lumio-dev version
+lumio-dev dev
+
+$ lumio-dev epoch 1700000000
+seconds       1700000000
+milliseconds  1700000000000
+UTC           2023-11-14T22:13:20Z
+local         2023-11-14 22:13:20 UTC (+00:00)
+
+$ lumio-dev jwt eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxMjMiLCJuYW1lIjoiRGVtbyBVc2VyIiwiZXhwIjoxNzAwMDAwMDAwfQ.c2lnbmF0dXJl
+HEADER
+{
+  "alg": "HS256",
+  "typ": "JWT"
+}
+PAYLOAD
+{
+  "exp": 1700000000,
+  "name": "Demo User",
+  "sub": "123"
+}
+exp  2023-11-14T22:13:20Z  EXPIRED 1111d ago
+signature present, NOT verified (this tool never checks signatures)
+
+$ lumio-dev envdiff .env .env.example
+only in .env (1)
+  DEBUG
+only in .env.example (1)
+  PORT
+different value (2)
+  API_KEY
+  DB_URL
+empty in .env.example (2)
+  API_KEY
+  DB_URL
+same: 0 keys
+
+$ lumio-dev uuid --v7
+01a22deb-7d56-7bac-b65e-fe88e4615e8e
