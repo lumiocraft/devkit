@@ -26,3 +26,23 @@ jobs:
           ./lumio-dev version
           ./lumio-dev epoch 1700000000
           ./lumio-dev uuid --v7
+      - name: Record real output for the README
+        if: runner.os == 'Linux'
+        shell: bash
+        run: |
+          printf 'API_KEY=abc123\nDB_URL=postgres://db\nDEBUG=true\n' > .env
+          printf 'API_KEY=\nDB_URL=\nPORT=3000\n' > .env.example
+          {
+            echo '$ lumio-dev version';              ./lumio-dev version
+            echo; echo '$ lumio-dev epoch 1700000000'; ./lumio-dev epoch 1700000000
+            echo; echo '$ lumio-dev jwt eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxMjMiLCJuYW1lIjoiRGVtbyBVc2VyIiwiZXhwIjoxNzAwMDAwMDAwfQ.c2lnbmF0dXJl'
+            ./lumio-dev jwt eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxMjMiLCJuYW1lIjoiRGVtbyBVc2VyIiwiZXhwIjoxNzAwMDAwMDAwfQ.c2lnbmF0dXJl
+            echo; echo '$ lumio-dev envdiff .env .env.example'; ./lumio-dev envdiff .env .env.example || true
+            echo; echo '$ lumio-dev uuid --v7'; ./lumio-dev uuid --v7
+          } > real-output.txt 2>&1
+          cat real-output.txt
+      - uses: actions/upload-artifact@v4
+        if: runner.os == 'Linux'
+        with:
+          name: real-output
+          path: real-output.txt
