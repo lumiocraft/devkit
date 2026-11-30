@@ -1,6 +1,13 @@
 <h1 align="center">Lumio Dev</h1>
 
 <p align="center">
+[![CI](https://github.com/lumiocraft/lumio-dev/actions/workflows/ci.yml/badge.svg)](https://github.com/lumiocraft/lumio-dev/actions/workflows/ci.yml)
+  [![Release](https://img.shields.io/github/v/release/lumiocraft/lumio-dev)](https://github.com/lumiocraft/lumio-dev/releases/latest)
+  [![License: MIT](https://img.shields.io/github/license/lumiocraft/lumio-dev)](LICENSE)
+  ![Platform](https://img.shields.io/badge/platform-Windows%20%7C%20macOS%20%7C%20Linux-0078d6)
+</p>
+
+<p align="center">
   Small developer utilities that work offline, in one binary.<br>
   Who is using port 3000? What is in this JWT? What time is 1700000000? What differs between my two .env files?<br>
   No website to paste secrets into. No network. No dependencies.
