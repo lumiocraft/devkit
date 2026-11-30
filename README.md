@@ -98,7 +98,7 @@ No network code at all. Nothing is logged, cached or written to disk. Tokens and
 You need [Go](https://go.dev/dl/) 1.22 or newer.
 
 ```sh
-git clone https://github.com/botyoiu852/lumio-dev.git
+git clone https://github.com/lumiocraft/lumio-dev.git
 cd lumio-dev
 go test ./...
 go build -o lumio-dev ./cmd/lumio-dev

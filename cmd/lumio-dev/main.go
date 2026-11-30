@@ -12,11 +12,11 @@ import (
 	"strings"
 	"time"
 
-	"github.com/botyoiu852/lumio-dev/internal/envdiff"
-	"github.com/botyoiu852/lumio-dev/internal/epoch"
-	"github.com/botyoiu852/lumio-dev/internal/jwt"
-	"github.com/botyoiu852/lumio-dev/internal/port"
-	"github.com/botyoiu852/lumio-dev/internal/uid"
+	"github.com/lumiocraft/lumio-dev/internal/envdiff"
+	"github.com/lumiocraft/lumio-dev/internal/epoch"
+	"github.com/lumiocraft/lumio-dev/internal/jwt"
+	"github.com/lumiocraft/lumio-dev/internal/port"
+	"github.com/lumiocraft/lumio-dev/internal/uid"
 )
 
 var version = "dev"

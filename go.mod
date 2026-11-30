@@ -1,3 +1,3 @@
-module github.com/botyoiu852/lumio-dev
+module github.com/lumiocraft/lumio-dev
 
 go 1.22
