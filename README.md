@@ -25,7 +25,7 @@
 
 ## Real output
 
-Recorded by this repo's CI on a Linux runner, not typed by hand ([raw text](assets/real-output.txt)). The JWT is a made-up demo token, and its command line is shortened in the picture.
+Recorded by this repo's CI on a Linux runner, not typed by hand ([raw text](assets/real-output.txt)). The picture is the same text drawn on a charcoal backdrop. The JWT is a made-up demo token, and its command line is shortened in the picture.
 
 ![Real lumio-dev output](assets/real-output.png)
 
