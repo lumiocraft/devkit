@@ -2,9 +2,9 @@
 
 <p align="center">
   <a href="https://github.com/lumiocraft/lumio-dev/actions/workflows/ci.yml"><img src="https://github.com/lumiocraft/lumio-dev/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
-  <a href="https://github.com/lumiocraft/lumio-dev/releases/latest"><img src="https://img.shields.io/github/v/release/lumiocraft/lumio-dev" alt="Release"></a>
-  <a href="LICENSE"><img src="https://img.shields.io/github/license/lumiocraft/lumio-dev" alt="License: MIT"></a>
-  <img src="https://img.shields.io/badge/platform-Windows%20%7C%20macOS%20%7C%20Linux-0078d6" alt="Platform">
+  <a href="https://github.com/lumiocraft/lumio-dev/releases/latest"><img src="https://img.shields.io/github/v/release/lumiocraft/lumio-dev?color=555555" alt="Release"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/github/license/lumiocraft/lumio-dev?color=555555" alt="License: MIT"></a>
+  <img src="https://img.shields.io/badge/platform-Windows%20%7C%20macOS%20%7C%20Linux-555555" alt="Platform">
 </p>
 
 <p align="center">
