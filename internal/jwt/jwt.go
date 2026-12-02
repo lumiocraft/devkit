@@ -99,6 +99,12 @@ func round(d time.Duration) string {
 
 // Pretty indents a decoded object with sorted keys.
 func Pretty(m map[string]any) string {
-	b, _ := json.MarshalIndent(m, "", "  ")
-	return string(b)
+	var buf bytes.Buffer
+	enc := json.NewEncoder(&buf)
+	enc.SetEscapeHTML(false) // keep <, > and & as they are in the token
+	enc.SetIndent("", "  ")
+	if err := enc.Encode(m); err != nil {
+		return "{}"
+	}
+	return strings.TrimRight(buf.String(), "\n")
 }

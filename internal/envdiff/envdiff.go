@@ -25,7 +25,9 @@ func Parse(text string) map[string]string {
 		}
 		k = strings.TrimSpace(k)
 		v = strings.TrimSpace(v)
-		if len(v) >= 2 && (v[0] == '"' || v[0] == '\'') && v[len(v)-1] == v[0] {
+		if q, ok := quotedWithComment(v); ok {
+			v = q
+		} else if len(v) >= 2 && (v[0] == '"' || v[0] == '\'') && v[len(v)-1] == v[0] {
 			v = v[1 : len(v)-1]
 		} else if i := strings.Index(v, " #"); i >= 0 {
 			v = strings.TrimSpace(v[:i])
@@ -35,6 +37,23 @@ func Parse(text string) map[string]string {
 		}
 	}
 	return out
+}
+
+// quotedWithComment handles A="x" # note: a quoted value followed by nothing
+// or a comment. It returns the text inside the quotes.
+func quotedWithComment(v string) (string, bool) {
+	if len(v) < 2 || (v[0] != '"' && v[0] != '\'') {
+		return "", false
+	}
+	end := strings.IndexByte(v[1:], v[0])
+	if end < 0 {
+		return "", false
+	}
+	rest := strings.TrimSpace(v[end+2:])
+	if rest == "" || strings.HasPrefix(rest, "#") {
+		return v[1 : end+1], true
+	}
+	return "", false
 }
 
 // Result lists keys by how the two files relate.

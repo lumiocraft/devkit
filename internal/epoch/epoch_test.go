@@ -14,3 +14,17 @@ func TestParseGuessesUnit(t *testing.T) {
 		t.Fatal("expected an error")
 	}
 }
+
+func TestParseFractionalSeconds(t *testing.T) {
+	got, err := Parse("1700000000.5")
+	if err != nil || got.Unix() != 1700000000 || got.Nanosecond() != 500_000_000 {
+		t.Fatalf("%v %v", got, err)
+	}
+	ms, err := Parse("1700000000123.5")
+	if err != nil || ms.UnixMilli() != 1700000000123 || ms.Nanosecond() != 123_500_000 {
+		t.Fatalf("%v %v", ms, err)
+	}
+	if _, err := Parse("1.2.3"); err == nil {
+		t.Fatal("1.2.3 is not a timestamp")
+	}
+}

@@ -100,7 +100,9 @@ func Find(port int) ([]Owner, error) {
 		if err != nil {
 			return nil, fmt.Errorf("netstat: %w", err)
 		}
-		owners := ParseNetstat(string(out), port)
+		// IPv6 listeners only show up with -p TCPv6; a failure here is not fatal.
+		out6, _ := exec.Command("netstat", "-ano", "-p", "TCPv6").Output()
+		owners := ParseNetstat(string(out)+"\n"+string(out6), port)
 		for i := range owners {
 			owners[i].Name = windowsName(owners[i].PID)
 		}

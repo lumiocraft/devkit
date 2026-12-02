@@ -9,9 +9,12 @@ import (
 )
 
 // Parse reads a Unix timestamp (seconds, milliseconds, microseconds or
-// nanoseconds, guessed from the size) or a date in a few common layouts.
+// nanoseconds, guessed from the size) or a date in a few common layouts. Dates without a zone are read as UTC.
 func Parse(s string) (time.Time, error) {
 	s = strings.TrimSpace(s)
+	if t, ok := parseFractional(s); ok {
+		return t, nil
+	}
 	if n, err := strconv.ParseInt(s, 10, 64); err == nil {
 		a := n
 		if a < 0 {
@@ -33,7 +36,53 @@ func Parse(s string) (time.Time, error) {
 			return t.UTC(), nil
 		}
 	}
-	return time.Time{}, fmt.Errorf("cannot read %q as a timestamp or date (try 1700000000, 1700000000000 or 2023-11-14T22:13:20Z)", s)
+	return time.Time{}, fmt.Errorf("cannot read %q as a timestamp or date (try 1700000000, 1700000000.5, 1700000000000 or 2023-11-14T22:13:20Z; dates without a zone are read as UTC)", s)
+}
+
+// parseFractional reads 1700000000.5 or 1700000000123.25: the whole part picks
+// the unit (seconds, milliseconds, ...) and the fraction is kept to the nanosecond.
+func parseFractional(s string) (time.Time, bool) {
+	whole, frac, ok := strings.Cut(s, ".")
+	if !ok || frac == "" {
+		return time.Time{}, false
+	}
+	for _, c := range frac {
+		if c < '0' || c > '9' {
+			return time.Time{}, false
+		}
+	}
+	n, err := strconv.ParseInt(whole, 10, 64)
+	if err != nil {
+		return time.Time{}, false
+	}
+	base, err := Parse(whole)
+	if err != nil {
+		return time.Time{}, false
+	}
+	a := n
+	if a < 0 {
+		a = -a
+	}
+	var unitNs int64
+	switch {
+	case a < 100_000_000_000:
+		unitNs = 1_000_000_000
+	case a < 100_000_000_000_000:
+		unitNs = 1_000_000
+	case a < 100_000_000_000_000_000:
+		unitNs = 1_000
+	default:
+		unitNs = 1
+	}
+	if len(frac) > 9 {
+		frac = frac[:9]
+	}
+	f, _ := strconv.ParseInt(frac+strings.Repeat("0", 9-len(frac)), 10, 64) // fraction in billionths
+	add := time.Duration(f * unitNs / 1_000_000_000)
+	if n < 0 || strings.HasPrefix(whole, "-") {
+		add = -add
+	}
+	return base.Add(add), true
 }
 
 // Describe lists the time in the usual forms.

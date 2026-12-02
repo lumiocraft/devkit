@@ -81,7 +81,7 @@ It reads the token, it does not trust it. Never use a decoded token to decide wh
 
 ### `devkit epoch [value]`
 
-Timestamp to date, date to timestamp, or the current time with no argument. It guesses seconds, milliseconds, microseconds or nanoseconds from the size. Dates can be `2023-11-14`, `2023-11-14 22:13:20` or RFC 3339.
+Timestamp to date, date to timestamp, or the current time with no argument. It guesses seconds, milliseconds, microseconds or nanoseconds from the size. Dates can be `2023-11-14`, `2023-11-14 22:13:20` or RFC 3339. Fractional values such as `1700000000.5` work. A date without a zone is read as UTC.
 
 ```text
 $ devkit epoch 1700000000

@@ -66,3 +66,9 @@ func TestPortBadInput(t *testing.T) {
 		t.Fatal("bad port should exit 2")
 	}
 }
+
+func TestUUIDHelpExitsZero(t *testing.T) {
+	if c, _, _ := runCLI(t, "", "uuid", "-h"); c != 0 {
+		t.Fatal("uuid -h should exit 0")
+	}
+}

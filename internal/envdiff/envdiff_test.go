@@ -25,3 +25,11 @@ func TestCompare(t *testing.T) {
 		t.Fatalf("empty: %+v", r)
 	}
 }
+
+func TestParseQuotedValueWithComment(t *testing.T) {
+	got := Parse("A=\"x\" # note\nB='y y'   # more\nC=\"a # not a comment\"\n")
+	want := map[string]string{"A": "x", "B": "y y", "C": "a # not a comment"}
+	if !reflect.DeepEqual(got, want) {
+		t.Fatalf("%v", got)
+	}
+}

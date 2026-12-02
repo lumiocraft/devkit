@@ -34,3 +34,10 @@ func TestDecodeErrors(t *testing.T) {
 		}
 	}
 }
+
+func TestPrettyKeepsHTMLCharacters(t *testing.T) {
+	out := Pretty(map[string]any{"name": "a<b>&c"})
+	if !strings.Contains(out, "a<b>&c") {
+		t.Fatal(out)
+	}
+}

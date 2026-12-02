@@ -70,3 +70,11 @@ func TestFindRealListener(t *testing.T) {
 		t.Fatalf("our own listener on %d not found: %+v", p, owners)
 	}
 }
+
+func TestParseNetstatIPv6(t *testing.T) {
+	out := "  Proto  Local Address          Foreign Address        State           PID\n  TCP    [::]:3000              [::]:0                 LISTENING       4242\n"
+	got := ParseNetstat(out, 3000)
+	if len(got) != 1 || got[0].PID != 4242 {
+		t.Fatalf("%+v", got)
+	}
+}

@@ -26,3 +26,23 @@ func TestV7SortsByTime(t *testing.T) {
 		t.Fatalf("v7 should sort by time: %s %s", a, b)
 	}
 }
+
+func TestV7IsMonotonicInOneMillisecond(t *testing.T) {
+	now := time.Now()
+	prev := ""
+	for i := 0; i < 5000; i++ {
+		id := V7(now) // same instant every call
+		if id <= prev {
+			t.Fatalf("call %d not increasing: %s then %s", i, prev, id)
+		}
+		prev = id
+	}
+}
+
+func TestV7SurvivesClockStepBack(t *testing.T) {
+	a := V7(time.Now())
+	b := V7(time.Now().Add(-time.Hour))
+	if !(a < b) {
+		t.Fatalf("a clock step back must not reorder ids: %s %s", a, b)
+	}
+}

@@ -4,6 +4,7 @@
 package main
 
 import (
+	"errors"
 	"flag"
 	"fmt"
 	"io"
@@ -116,6 +117,11 @@ func cmdPort(args []string, out, errw io.Writer) int {
 	}
 	code := 0
 	for _, o := range owners {
+		if o.PID <= 1 || o.PID == os.Getpid() {
+			fmt.Fprintf(errw, "refusing to stop pid %d\n", o.PID)
+			code = 1
+			continue
+		}
 		if err := port.Kill(o.PID, *force); err != nil {
 			fmt.Fprintf(errw, "could not stop pid %d: %v\n", o.PID, err)
 			code = 1
@@ -131,6 +137,10 @@ func cmdJWT(args []string, in io.Reader, out, errw io.Writer) int {
 	if len(args) > 0 {
 		s = strings.Join(args, "")
 	} else {
+		if isTerminal(in) {
+			fmt.Fprintln(errw, "usage: devkit jwt <token>   (or pipe one in: pbpaste | devkit jwt)")
+			return 2
+		}
 		b, _ := io.ReadAll(io.LimitReader(in, 1<<20))
 		s = string(b)
 	}
@@ -152,6 +162,17 @@ func cmdJWT(args []string, in io.Reader, out, errw io.Writer) int {
 		fmt.Fprintln(out, "no signature (unsecured token)")
 	}
 	return 0
+}
+
+// isTerminal reports whether r is an interactive terminal, where waiting for
+// piped input would just look like a hang.
+func isTerminal(r io.Reader) bool {
+	f, ok := r.(*os.File)
+	if !ok {
+		return false
+	}
+	st, err := f.Stat()
+	return err == nil && st.Mode()&os.ModeCharDevice != 0
 }
 
 func cmdEpoch(args []string, out, errw io.Writer) int {
@@ -222,6 +243,9 @@ func cmdUUID(args []string, out, errw io.Writer) int {
 	n := fs.Int("n", 1, "how many")
 	v7 := fs.Bool("v7", false, "time-ordered v7 instead of random v4")
 	if _, err := splitArgs(fs, args); err != nil {
+		if errors.Is(err, flag.ErrHelp) {
+			return 0
+		}
 		return 2
 	}
 	if *n < 1 || *n > 1000 {
