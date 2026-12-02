@@ -23,6 +23,20 @@
 
 ---
 
+## In use
+
+**1. Input.** Two `.env` files, a JWT and a dev server already holding a port.
+
+![Input: env files and a token](docs/1-input.png)
+
+**2. Run.** `envdiff` lists keys that differ without printing values. `jwt` decodes locally and says it does not verify.
+
+![Run: envdiff and jwt](docs/2-run.png)
+
+**3. Result.** Who has the port, what a timestamp means, two time-ordered UUIDs.
+
+![Result: port, epoch, uuid](docs/3-result.png)
+
 ## Real output
 
 Recorded by this repo's CI on a Linux runner, not typed by hand ([raw text](assets/real-output.txt)). The picture is the same text drawn on a charcoal backdrop. The JWT is a made-up demo token, and its command line is shortened in the picture.
@@ -129,10 +143,3 @@ Standard library only.
 ## License
 
 MIT, see [LICENSE](LICENSE).
-
-<p align="center">
-  Made by <b>Lumio</b>: small, useful and fun things for your desktop.<br>
-  <a href="https://payhip.com/lumiodigitalshop">Payhip</a> &middot;
-  <a href="https://www.redbubble.com/people/LumioDesignsCo/shop">Redbubble</a> &middot;
-  <a href="https://ko-fi.com/lumiostudio">Ko-fi</a>
-</p>
