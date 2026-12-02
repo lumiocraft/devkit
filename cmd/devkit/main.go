@@ -1,4 +1,4 @@
-// Command lumio-dev is a handful of small developer utilities that work
+// Command devkit is a handful of small developer utilities that work
 // offline: who is using a port, decode a JWT, convert timestamps, diff .env
 // files without printing secrets, and make UUIDs.
 package main
@@ -12,23 +12,23 @@ import (
 	"strings"
 	"time"
 
-	"github.com/lumiocraft/lumio-dev/internal/envdiff"
-	"github.com/lumiocraft/lumio-dev/internal/epoch"
-	"github.com/lumiocraft/lumio-dev/internal/jwt"
-	"github.com/lumiocraft/lumio-dev/internal/port"
-	"github.com/lumiocraft/lumio-dev/internal/uid"
+	"github.com/lumiocraft/devkit/internal/envdiff"
+	"github.com/lumiocraft/devkit/internal/epoch"
+	"github.com/lumiocraft/devkit/internal/jwt"
+	"github.com/lumiocraft/devkit/internal/port"
+	"github.com/lumiocraft/devkit/internal/uid"
 )
 
 var version = "dev"
 
-const usage = `lumio-dev %s: small offline developer utilities
+const usage = `devkit %s: small offline developer utilities
 
-  lumio-dev port <number> [--kill] [--force]   who is listening on a TCP port, and stop it
-  lumio-dev jwt [token]                        decode a JWT (reads stdin when no token). Never verifies.
-  lumio-dev epoch [value]                      timestamp <-> date. No value means now.
-  lumio-dev envdiff <a.env> <b.env> [--show]   compare two .env files by key; values stay hidden
-  lumio-dev uuid [-n 5] [--v7]                 random (v4) or time-ordered (v7) UUIDs
-  lumio-dev version
+  devkit port <number> [--kill] [--force]   who is listening on a TCP port, and stop it
+  devkit jwt [token]                        decode a JWT (reads stdin when no token). Never verifies.
+  devkit epoch [value]                      timestamp <-> date. No value means now.
+  devkit envdiff <a.env> <b.env> [--show]   compare two .env files by key; values stay hidden
+  devkit uuid [-n 5] [--v7]                 random (v4) or time-ordered (v7) UUIDs
+  devkit version
 
 Nothing here uses the network.
 `
@@ -45,7 +45,7 @@ func run(args []string, in io.Reader, out, errw io.Writer) int {
 	cmd, rest := args[0], args[1:]
 	switch cmd {
 	case "version", "--version":
-		fmt.Fprintln(out, "lumio-dev", version)
+		fmt.Fprintln(out, "devkit", version)
 		return 0
 	case "port":
 		return cmdPort(rest, out, errw)
@@ -86,7 +86,7 @@ func cmdPort(args []string, out, errw io.Writer) int {
 	force := fs.Bool("force", false, "with --kill: end it at once (SIGKILL on macOS and Linux)")
 	pos, err := splitArgs(fs, args)
 	if err != nil || len(pos) != 1 {
-		fmt.Fprintln(errw, "usage: lumio-dev port <number> [--kill] [--force]")
+		fmt.Fprintln(errw, "usage: devkit port <number> [--kill] [--force]")
 		return 2
 	}
 	n, err := strconv.Atoi(pos[0])
@@ -176,7 +176,7 @@ func cmdEnvdiff(args []string, out, errw io.Writer) int {
 	show := fs.Bool("show", false, "also print the values of keys that differ")
 	pos, err := splitArgs(fs, args)
 	if err != nil || len(pos) != 2 {
-		fmt.Fprintln(errw, "usage: lumio-dev envdiff <a.env> <b.env> [--show]")
+		fmt.Fprintln(errw, "usage: devkit envdiff <a.env> <b.env> [--show]")
 		return 2
 	}
 	var maps [2]map[string]string

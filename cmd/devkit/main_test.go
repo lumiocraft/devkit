@@ -16,7 +16,7 @@ func runCLI(t *testing.T, stdin string, args ...string) (int, string, string) {
 }
 
 func TestHelpAndUnknown(t *testing.T) {
-	if c, o, _ := runCLI(t, ""); c != 0 || !strings.Contains(o, "lumio-dev port") {
+	if c, o, _ := runCLI(t, ""); c != 0 || !strings.Contains(o, "devkit port") {
 		t.Fatal("help")
 	}
 	if c, _, _ := runCLI(t, "", "nope"); c != 2 {
