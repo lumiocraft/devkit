@@ -61,6 +61,8 @@ port 3000: node.exe (pid 5150) on 0.0.0.0:3000
 stopped pid 5150
 ```
 
+That output is from Windows. On Linux the address is shown as `:3000` rather than `0.0.0.0:3000`, and the process name comes from `/proc/<pid>/comm`, so it appears without `.exe`.
+
 Uses `netstat` and `taskkill` on Windows, `/proc` on Linux and `lsof` on macOS. `--force` sends SIGKILL instead of SIGTERM on macOS and Linux. On Linux, another user's process may need `sudo` to be seen.
 
 ### `devkit jwt [token]`
