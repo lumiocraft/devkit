@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.2 - 2026-12-03
+
+Release re-cut so the download file names match the product name. No code change from the previous version.
+
 ## 1.0.1
 
 Docs only. The Go code is unchanged.
